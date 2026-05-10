@@ -1,4 +1,8 @@
 from __future__ import annotations
+from rq import Queue
+from redis import Redis
+from app.tasks import process_call_task
+from app.worker import task_queue
 
 import asyncio
 import logging
@@ -81,7 +85,12 @@ async def upload_call(
     out_path = Path(settings.upload_dir) / f"{call.id}_{file.filename}"
     content = await file.read()
     out_path.write_bytes(content)
+    
     set_state(str(call.id), {"status": "queued", "progress": 0, "segments": []})
+    
+    # Queue the task instead of processing inline
+    task_queue.enqueue(process_call_task, str(call.id), str(out_path))
+    
     return UploadResponse(call_id=call.id, status="queued")
 
 

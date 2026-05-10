@@ -37,5 +37,6 @@ class CallProcessingGraph:
 
     def run(self) -> dict:
         self.insights_node()
-        self.rag_index_node()
+        self.rag_index_node()  # Uncomment this
         return self.state
+

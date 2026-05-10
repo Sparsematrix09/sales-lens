@@ -61,7 +61,7 @@ def get_diarization() -> Pipeline | None:
         try:
             _diarization = Pipeline.from_pretrained(
                 settings.diarization_model,
-                use_auth_token=settings.hf_token,
+                token=settings.hf_token,
             )
             _diarization.to(torch.device(settings.diarization_device))
             logger.info(
